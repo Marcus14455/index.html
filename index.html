@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lerntrainer – Fremdwährungsverbindlichkeiten & Rückstellungen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #0f172a;
+      background: #e5e7eb;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #e5f0ff, #e5e7eb);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 900px;
+      background: #f9fafb;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.15);
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    .top-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .info {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      font-size: 0.7rem;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+      margin-top: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .answer-box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #ecfdf3;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .distractors {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: #e5e7eb;
+      color: #111827;
+      transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #d1d5db;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15) inset;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #f9fafb;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #6b7280;
+    }
+
+    .btn-ghost:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-correct {
+      background: #16a34a;
+      color: #ecfdf3;
+    }
+
+    .btn-incorrect {
+      background: #dc2626;
+      color: #fef2f2;
+    }
+
+    .footer-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+
+    .tab {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .tab-active {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.15);
+    }
+
+    .status {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .result {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .result.correct {
+      color: #16a34a;
+    }
+
+    .result.incorrect {
+      color: #dc2626;
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        border-radius: 0;
+        height: 100vh;
+        max-width: 100%;
+      }
+      body {
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-row">
+      <div>
+        <h1>Lerntrainer – Fremdwährungsverbindlichkeiten & Rückstellungen</h1>
+        <p class="subtitle">
+          Stoff für die Prüfung: Bewertung von Verbindlichkeiten in Fremdwährung und Rückstellungen (HGB & Steuerrecht).
+        </p>
+      </div>
+      <div>
+        <div class="tabs">
+          <button class="tab tab-active" id="tab-cards">Karteikarten</button>
+          <button class="tab" id="tab-quiz">Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info">
+      Tipp: Erst mit den Karteikarten das Verständnis aufbauen, dann im Quiz-Modus testen.
+    </div>
+
+    <div id="cards-mode" class="card">
+      <div class="card-header">
+        <div class="card-title" id="cards-title"></div>
+        <div class="card-sub" id="cards-sub"></div>
+      </div>
+      <div class="question" id="cards-question"></div>
+      <div id="cards-tags"></div>
+      <div id="cards-answer-container"></div>
+      <div class="footer-row">
+        <div class="status" id="cards-status"></div>
+        <div>
+          <button class="btn btn-ghost" id="btn-prev-card">Zurück</button>
+          <button class="btn" id="btn-toggle-answer">Antwort zeigen</button>
+          <button class="btn btn-primary" id="btn-next-card">Weiter</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-mode" class="card" style="display:none;">
+      <div class="card-header">
+        <div class="card-title" id="quiz-title"></div>
+        <div class="card-sub" id="quiz-sub"></div>
+      </div>
+      <div class="question" id="quiz-question"></div>
+      <div id="quiz-tags"></div>
+      <div class="options" id="quiz-options"></div>
+      <div class="result" id="quiz-result"></div>
+      <div class="footer-row">
+        <div class="status" id="quiz-status"></div>
+        <div>
+          <button class="btn btn-ghost" id="btn-quiz-show-answer">Lösung einblenden</button>
+          <button class="btn btn-primary" id="btn-next-quiz">Nächste Frage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = [
+      // --- Fremdwährungsverbindlichkeiten (11 Karten) ---
+      {
+        question: "Was bedeutet das Höchstwertprinzip bei Schulden?",
+        answer: "Schulden sind eher zu hoch als zu niedrig zu bewerten.",
+        distractors: [
+          "Schulden sind immer zum niedrigsten Wert anzusetzen",
+          "Schulden werden nicht bewertet",
+          "Nur Vermögen wird bewertet"
+        ],
+        tags: ["HGB", "Grundlagen", "Fremdwährung"]
+      },
+      {
+        question: "Zu welchem Wert sind Verbindlichkeiten nach HGB anzusetzen?",
+        answer: "Zum Erfüllungsbetrag (§ 253 HGB).",
+        distractors: [
+          "Zum Anschaffungswert",
+          "Zum Marktwert",
+          "Zum Börsenkurs"
+        ],
+        tags: ["HGB", "Verbindlichkeiten"]
+      },
+      {
+        question: "Was gehört zum Erfüllungsbetrag von Verbindlichkeiten?",
+        answer: "Rückzahlungsbetrag bei Geldleistungen und voraussichtlicher Erfüllungsaufwand bei Sach- und Dienstleistungsverpflichtungen.",
+        distractors: [
+          "Nur Rückzahlungsbetrag",
+          "Nur Aufwand",
+          "Nur der Nennwert ohne Anpassungen"
+        ],
+        tags: ["HGB", "Verbindlichkeiten"]
+      },
+      {
+        question: "Wie sind Verbindlichkeiten steuerrechtlich anzusetzen?",
+        answer: "Mit Anschaffungskosten oder höherem Teilwert.",
+        distractors: [
+          "Immer zum Erfüllungsbetrag",
+          "Immer zum niedrigeren Wert",
+          "Zum Marktwert"
+        ],
+        tags: ["Steuerrecht", "Verbindlichkeiten"]
+      },
+      {
+        question: "Wie werden Fremdwährungsverbindlichkeiten beim Zugang bewertet?",
+        answer: "Zum Devisenkassamittelkurs des Anschaffungstages.",
+        distractors: [
+          "Zum Terminmarktpreis",
+          "Zum historischen Kurs",
+          "Zum Tageskurs des Bilanzstichtags"
+        ],
+        tags: ["HGB", "Fremdwährung", "Zugang"]
+      },
+      {
+        question: "Welche Bewertung gilt bei Fremdwährungsverbindlichkeiten mit Restlaufzeit von mehr als einem Jahr am Bilanzstichtag (Handelsrecht)?",
+        answer: "Vergleich von Zugangskurs und Devisenkassamittelkurs zum Bilanzstichtag – der höhere Wert ist anzusetzen (Höchstwertprinzip).",
+        distractors: [
+          "Immer der Zugangskurs ist anzusetzen",
+          "Immer der Tageskurs ist anzusetzen",
+          "Der niedrigste Wert ist anzusetzen"
+        ],
+        tags: ["Handelsrecht", "Fremdwährung", "Folgebewertung"]
+      },
+      {
+        question: "Wie werden Fremdwährungsverbindlichkeiten mit einer Restlaufzeit von einem Jahr oder weniger handelsrechtlich bewertet?",
+        answer: "Umrechnung am Bilanzstichtag zum Devisenkassamittelkurs ohne Anwendung von Höchstwert-, Imparitäts- und Realisationsprinzip.",
+        distractors: [
+          "Nur mit dem Zugangskurs",
+          "Immer zum höheren Kurs",
+          "Mit einem Durchschnittskurs der letzten Jahre"
+        ],
+        tags: ["Handelsrecht", "Fremdwährung", "Kurzfristig"]
+      },
+      {
+        question: "Welches Prinzip gilt steuerlich für Fremdwährungsverbindlichkeiten?",
+        answer: "Anschaffungskostenprinzip; eine Erhöhung ist nur bei nachhaltiger Kursänderung zulässig.",
+        distractors: [
+          "Immer Höchstwertprinzip",
+          "Immer Realisationsprinzip",
+          "Marktwertprinzip ohne Einschränkung"
+        ],
+        tags: ["Steuerrecht", "Fremdwährung"]
+      },
+      {
+        question: "Was ist der Devisenkassamittelkurs?",
+        answer: "Der mittlere Kurs zwischen Geld- und Briefkurs.",
+        distractors: [
+          "Nur der Briefkurs",
+          "Nur der Geldkurs",
+          "Ein gesetzlich festgelegter Fixkurs"
+        ],
+        tags: ["Finanz", "Fremdwährung"]
+      },
+      {
+        question: "Wann entsteht ein Währungsverlust bei Fremdwährungsverbindlichkeiten?",
+        answer: "Wenn der Kurs der Fremdwährung bis zum Bilanzstichtag steigt und der Abschlusskurs höher ist als der ursprüngliche Kurs.",
+        distractors: [
+          "Wenn der Kurs sinkt",
+          "Wenn der Euro stärker wird",
+          "Wenn Lieferanten früher zahlen"
+        ],
+        tags: ["Finanz", "Bewertung", "Fremdwährung"]
+      },
+      {
+        question: "Wann entsteht ein Währungsgewinn bei Fremdwährungsverbindlichkeiten?",
+        answer: "Wenn der Abschlusskurs der Fremdwährung niedriger ist als der ursprüngliche Kurs.",
+        distractors: [
+          "Wenn der Kurs steigt",
+          "Immer bei Fremdwährungen",
+          "Nie – nur Verluste sind möglich"
+        ],
+        tags: ["Finanz", "Bewertung", "Fremdwährung"]
+      },
+
+      // --- Rückstellungen (15 neue Karten) ---
+      {
+        question: "Wie lautet die Definition von Rückstellungen nach HGB?",
+        answer: "Rückstellungen sind Schulden für künftige Aufwendungen, die dem alten Geschäftsjahr zuzurechnen sind, deren genaue Höhe und/oder Fälligkeit am Bilanzstichtag aber noch nicht feststehen.",
+        distractors: [
+          "Rückstellungen sind Reserven aus Gewinnen",
+          "Rückstellungen sind Forderungen mit unsicherer Fälligkeit",
+          "Rückstellungen sind nur steuerliche Hilfsgrößen"
+        ],
+        tags: ["Rückstellungen", "Begriff", "HGB"]
+      },
+      {
+        question: "Was bedeutet die Bildung von Rückstellungen in Bilanz und GuV?",
+        answer: "Sie bedeutet den Ausweis einer Schuld in der Bilanz und gleichzeitig eine Aufwandserfassung in entsprechender Höhe in der Gewinn- und Verlustrechnung.",
+        distractors: [
+          "Nur eine Bilanzposition wird erhöht, ohne Aufwand",
+          "Nur eine GuV-Position wird gebucht, ohne Bilanzwirkung",
+          "Es entsteht nur ein außerordentlicher Posten"
+        ],
+        tags: ["Rückstellungen", "Begriff", "GuV"]
+      },
+      {
+        question: "Welche der folgenden Gründe gehört zu den handelsrechtlichen Gründen für eine Passivierungspflicht von Rückstellungen?",
+        answer: "Ungewisse Verbindlichkeiten, z.B. Prozesskosten, Steuernachzahlungen oder Pensionsverpflichtungen.",
+        distractors: [
+          "Sichere, bereits feststehende Verbindlichkeiten",
+          "Reine Umsatzerwartungen",
+          "Nur bilanzpolitisch gewünschte Gewinnminderungen"
+        ],
+        tags: ["Rückstellungen", "Passivierungspflicht", "HGB"]
+      },
+      {
+        question: "Welche Rückstellungen sind nach Einkommensteuerrecht nicht zulässig?",
+        answer: "Rückstellungen für drohende Verluste aus schwebenden Geschäften (Drohverlustrückstellungen).",
+        distractors: [
+          "Steuerrückstellungen",
+          "Pensionsrückstellungen",
+          "Rückstellungen für Instandhaltungen"
+        ],
+        tags: ["Rückstellungen", "Steuerrecht"]
+      },
+      {
+        question: "Auf welcher Seite der Bilanz werden Rückstellungen ausgewiesen?",
+        answer: "Auf der Passivseite der Bilanz.",
+        distractors: [
+          "Auf der Aktivseite",
+          "Nur im Anhang",
+          "Gar nicht, sie stehen nur in der GuV"
+        ],
+        tags: ["Rückstellungen", "Bilanz"]
+      },
+      {
+        question: "Wie sind Rückstellungen nach Handelsrecht grundsätzlich zu bewerten?",
+        answer: "Mit dem Erfüllungsbetrag unter Berücksichtigung der Preis- und Kostenverhältnisse im Erfüllungszeitpunkt.",
+        distractors: [
+          "Immer zum Nennwert ohne Anpassung",
+          "Zum niedrigsten möglichen Betrag",
+          "Mit dem historischen Anschaffungswert"
+        ],
+        tags: ["Rückstellungen", "Bewertung", "HGB"]
+      },
+      {
+        question: "Wann sind Rückstellungen nach HGB abzuzinsen?",
+        answer: "Wenn sie eine Restlaufzeit von mehr als einem Jahr haben; es ist der durchschnittliche Marktzinssatz der vergangenen sieben Geschäftsjahre anzuwenden.",
+        distractors: [
+          "Nie, Rückstellungen werden nie abgezinst",
+          "Nur bei Rückstellungen bis zu einem Jahr",
+          "Nur wenn das Unternehmen Gewinne macht"
+        ],
+        tags: ["Rückstellungen", "Abzinsung", "HGB"]
+      },
+      {
+        question: "Werden Rückstellungen mit einer Restlaufzeit von einem Jahr oder weniger nach HGB abgezinst?",
+        answer: "Nein, Rückstellungen mit einer Restlaufzeit von einem Jahr oder weniger sind nicht abzuzinsen.",
+        distractors: [
+          "Ja, es gilt ein Zinssatz von 5,5 %",
+          "Ja, aber nur bei Steuer­rückstellungen",
+          "Ja, wenn der Betrag über 10.000 EUR liegt"
+        ],
+        tags: ["Rückstellungen", "Kurzfristig", "HGB"]
+      },
+      {
+        question: "Wie erfolgt die steuerliche Bewertung von Rückstellungen grundsätzlich?",
+        answer: "Zum Rückzahlungsbetrag (Stichtagsprinzip), zukünftige Preis- und Kostensteigerungen werden nicht berücksichtigt.",
+        distractors: [
+          "Zum Erfüllungsbetrag mit zukünftigen Preissteigerungen",
+          "Immer zum Barwert bei 4 %",
+          "Zum niedrigsten der letzten sieben Jahreswerte"
+        ],
+        tags: ["Rückstellungen", "Bewertung", "Steuerrecht"]
+      },
+      {
+        question: "Mit welchem Zinssatz sind Rückstellungen steuerrechtlich bei Restlaufzeit von mehr als einem Jahr abzuzinsen?",
+        answer: "Mit einem Zinssatz von 5,5 %.",
+        distractors: [
+          "Mit 4,0 %",
+          "Mit dem durchschnittlichen Marktzins der letzten sieben Jahre",
+          "Gar nicht, steuerlich wird nie abgezinst"
+        ],
+        tags: ["Rückstellungen", "Abzinsung", "Steuerrecht"]
+      },
+      {
+        question: "Was ist bei der Zugangs­bewertung langfristiger Rückstellungen (Restlaufzeit > 1 Jahr) zu ermitteln?",
+        answer: "Der Barwert der Rückstellung aus dem Erfüllungsbetrag unter Anwendung der von der Deutschen Bundesbank veröffentlichten Abzinsungszinssätze.",
+        distractors: [
+          "Nur der Nennwert ohne Abzinsung",
+          "Der Durchschnitt aus Nennwert und Barwert",
+          "Ein pauschaler Prozentsatz von 50 % des Nennwerts"
+        ],
+        tags: ["Rückstellungen", "Barwert", "HGB"]
+      },
+      {
+        question: "Was stellen die Differenzen zwischen den Barwerten der Rückstellung in den Folgejahren dar?",
+        answer: "Sie stellen Zinsaufwendungen oder Zinserträge dar.",
+        distractors: [
+          "Sie sind bilanzneutral",
+          "Es sind immer nur sonstige betriebliche Aufwendungen",
+          "Es sind nur Bewertungsreserven, die nicht gebucht werden"
+        ],
+        tags: ["Rückstellungen", "Zinsen", "Folgebewertung"]
+      },
+      {
+        question: "Wie lautet die allgemeine Barwertformel, die für die Abzinsung einer Rückstellung verwendet wird?",
+        answer: "K₀ = Kₙ / (1 + p/100)ⁿ.",
+        distractors: [
+          "K₀ = Kₙ · (1 + p/100)ⁿ",
+          "K₀ = Kₙ · p/100",
+          "K₀ = Kₙ – p"
+        ],
+        tags: ["Rückstellungen", "Mathe", "Barwert"]
+      },
+      {
+        question: "Wie lautet der typische Buchungssatz für die Bildung einer kurzfristigen Rückstellung für Prozesskosten von 4.000 EUR im alten Jahr?",
+        answer: "6770 Rechts- und Beratungskosten an 3900 Sonstige Rückstellungen 4.000 EUR.",
+        distractors: [
+          "3900 Sonstige Rückstellungen an 2800 Bank 4.000 EUR",
+          "2800 Bank an 6770 Rechts- und Beratungskosten 4.000 EUR",
+          "5480 Erträge aus der Auflösung von Rückstellungen an 3900 Sonstige Rückstellungen 4.000 EUR"
+        ],
+        tags: ["Rückstellungen", "Buchung", "Kurzfristig"]
+      },
+      {
+        question: "Was passiert, wenn der geschätzte Betrag der Rückstellung im Vergleich zur tatsächlichen Zahlung zu niedrig angesetzt war?",
+        answer: "Der Differenzbetrag ist im neuen Geschäftsjahr als zusätzlicher Aufwand zu erfassen.",
+        distractors: [
+          "Der Differenzbetrag ist als Ertrag zu buchen",
+          "Die Rückstellung wird einfach beibehalten",
+          "Es passiert nichts, da die Schätzung unverändert bleibt"
+        ],
+        tags: ["Rückstellungen", "Auflösung", "Zu niedrig"]
+      },
+      {
+        question: "Was passiert, wenn der gebildete Rückstellungsbetrag höher ist als die tatsächlich anfallende Zahlung?",
+        answer: "Die verbleibende Differenz wird als Ertrag aus der Auflösung oder Herabsetzung von Rückstellungen (z.B. Konto 5480) gebucht.",
+        distractors: [
+          "Die Differenz wird als zusätzlicher Aufwand erfasst",
+          "Die Rückstellung bleibt in voller Höhe bestehen",
+          "Die Differenz wird nicht gebucht"
+        ],
+        tags: ["Rückstellungen", "Auflösung", "Zu hoch"]
+      }
+    ];
+
+    // Hilfsfunktionen
+    function shuffle(array) {
+      const a = array.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // --- Karteikarten ---
+    let cardIndex = 0;
+    let showAnswer = false;
+
+    const cardsTitle = document.getElementById("cards-title");
+    const cardsSub = document.getElementById("cards-sub");
+    const cardsQuestion = document.getElementById("cards-question");
+    const cardsTags = document.getElementById("cards-tags");
+    const cardsAnswerContainer = document.getElementById("cards-answer-container");
+    const cardsStatus = document.getElementById("cards-status");
+
+    function renderCard() {
+      const item = DATA[cardIndex];
+      cardsTitle.textContent = "Karteikarte";
+      cardsSub.textContent = `Frage ${cardIndex + 1} von ${DATA.length}`;
+      cardsQuestion.textContent = item.question;
+      cardsTags.innerHTML = (item.tags || [])
+        .map(t => `<span class="tag">${t}</span>`)
+        .join("");
+
+      if (showAnswer) {
+        cardsAnswerContainer.innerHTML = `
+          <div class="answer-box">
+            <strong>Antwort:</strong><br>${item.answer}
+          </div>
+        `;
+      } else {
+        cardsAnswerContainer.innerHTML = `
+          <div class="distractors">
+            Überlege dir zunächst selbst die Antwort – oder schalte sie über den Button unten ein.
+          </div>
+        `;
+      }
+
+      cardsStatus.textContent = "";
+      document.getElementById("btn-toggle-answer").textContent =
+        showAnswer ? "Antwort ausblenden" : "Antwort zeigen";
+    }
+
+    document.getElementById("btn-next-card").addEventListener("click", () => {
+      cardIndex = (cardIndex + 1) % DATA.length;
+      showAnswer = false;
+      renderCard();
+    });
+
+    document.getElementById("btn-prev-card").addEventListener("click", () => {
+      cardIndex = (cardIndex - 1 + DATA.length) % DATA.length;
+      showAnswer = false;
+      renderCard();
+    });
+
+    document.getElementById("btn-toggle-answer").addEventListener("click", () => {
+      showAnswer = !showAnswer;
+      renderCard();
+    });
+
+    // --- Quiz ---
+    let quizIndex = 0;
+    let quizLocked = false;
+    let currentOptions = [];
+
+    const quizTitle = document.getElementById("quiz-title");
+    const quizSub = document.getElementById("quiz-sub");
+    const quizQuestion = document.getElementById("quiz-question");
+    const quizTags = document.getElementById("quiz-tags");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizResult = document.getElementById("quiz-result");
+    const quizStatus = document.getElementById("quiz-status");
+
+    function renderQuiz() {
+      const item = DATA[quizIndex];
+      quizLocked = false;
+      quizResult.textContent = "";
+      quizResult.className = "result";
+      quizTitle.textContent = "Quizfrage";
+      quizSub.textContent = `Frage ${quizIndex + 1} von ${DATA.length}`;
+      quizQuestion.textContent = item.question;
+      quizTags.innerHTML = (item.tags || [])
+        .map(t => `<span class="tag">${t}</span>`)
+        .join("");
+
+      currentOptions = shuffle([item.answer, ...(item.distractors || [])]);
+      quizOptions.innerHTML = "";
+      currentOptions.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (quizLocked) return;
+          quizLocked = true;
+          const correct = opt === item.answer;
+          if (correct) {
+            btn.className = "btn btn-correct";
+            quizResult.textContent = "Richtig! ✅";
+            quizResult.classList.add("correct");
+          } else {
+            btn.className = "btn btn-incorrect";
+            quizResult.textContent = "Falsch. Richtig wäre: " + item.answer;
+            quizResult.classList.add("incorrect");
+          }
+        });
+        quizOptions.appendChild(btn);
+      });
+
+      quizStatus.textContent = "";
+    }
+
+    document.getElementById("btn-next-quiz").addEventListener("click", () => {
+      quizIndex = (quizIndex + 1) % DATA.length;
+      renderQuiz();
+    });
+
+    document.getElementById("btn-quiz-show-answer").addEventListener("click", () => {
+      const item = DATA[quizIndex];
+      quizResult.textContent = "Lösung: " + item.answer;
+      quizResult.className = "result correct";
+      quizLocked = true;
+    });
+
+    // --- Tabs ---
+    const tabCards = document.getElementById("tab-cards");
+    const tabQuiz = document.getElementById("tab-quiz");
+    const cardsMode = document.getElementById("cards-mode");
+    const quizMode = document.getElementById("quiz-mode");
+
+    tabCards.addEventListener("click", () => {
+      tabCards.classList.add("tab-active");
+      tabQuiz.classList.remove("tab-active");
+      cardsMode.style.display = "block";
+      quizMode.style.display = "none";
+    });
+
+    tabQuiz.addEventListener("click", () => {
+      tabQuiz.classList.add("tab-active");
+      tabCards.classList.remove("tab-active");
+      cardsMode.style.display = "none";
+      quizMode.style.display = "block";
+      renderQuiz();
+    });
+
+    // Initial
+    renderCard();
+  </script>
+</body>
+</html>
