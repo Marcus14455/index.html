@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -295,8 +296,9 @@
   </div>
 
   <script>
+    // Reduziert auf genau 15 Fragen (7 Fremdwährung + 8 Rückstellungen)
     const DATA = [
-      // --- Fremdwährungsverbindlichkeiten (11 Karten) ---
+      // --- Fremdwährungsverbindlichkeiten (7 Karten) ---
       {
         question: "Was bedeutet das Höchstwertprinzip bei Schulden?",
         answer: "Schulden sind eher zu hoch als zu niedrig zu bewerten.",
@@ -314,16 +316,6 @@
           "Zum Anschaffungswert",
           "Zum Marktwert",
           "Zum Börsenkurs"
-        ],
-        tags: ["HGB", "Verbindlichkeiten"]
-      },
-      {
-        question: "Was gehört zum Erfüllungsbetrag von Verbindlichkeiten?",
-        answer: "Rückzahlungsbetrag bei Geldleistungen und voraussichtlicher Erfüllungsaufwand bei Sach- und Dienstleistungsverpflichtungen.",
-        distractors: [
-          "Nur Rückzahlungsbetrag",
-          "Nur Aufwand",
-          "Nur der Nennwert ohne Anpassungen"
         ],
         tags: ["HGB", "Verbindlichkeiten"]
       },
@@ -368,16 +360,6 @@
         tags: ["Handelsrecht", "Fremdwährung", "Kurzfristig"]
       },
       {
-        question: "Welches Prinzip gilt steuerlich für Fremdwährungsverbindlichkeiten?",
-        answer: "Anschaffungskostenprinzip; eine Erhöhung ist nur bei nachhaltiger Kursänderung zulässig.",
-        distractors: [
-          "Immer Höchstwertprinzip",
-          "Immer Realisationsprinzip",
-          "Marktwertprinzip ohne Einschränkung"
-        ],
-        tags: ["Steuerrecht", "Fremdwährung"]
-      },
-      {
         question: "Was ist der Devisenkassamittelkurs?",
         answer: "Der mittlere Kurs zwischen Geld- und Briefkurs.",
         distractors: [
@@ -387,28 +369,8 @@
         ],
         tags: ["Finanz", "Fremdwährung"]
       },
-      {
-        question: "Wann entsteht ein Währungsverlust bei Fremdwährungsverbindlichkeiten?",
-        answer: "Wenn der Kurs der Fremdwährung bis zum Bilanzstichtag steigt und der Abschlusskurs höher ist als der ursprüngliche Kurs.",
-        distractors: [
-          "Wenn der Kurs sinkt",
-          "Wenn der Euro stärker wird",
-          "Wenn Lieferanten früher zahlen"
-        ],
-        tags: ["Finanz", "Bewertung", "Fremdwährung"]
-      },
-      {
-        question: "Wann entsteht ein Währungsgewinn bei Fremdwährungsverbindlichkeiten?",
-        answer: "Wenn der Abschlusskurs der Fremdwährung niedriger ist als der ursprüngliche Kurs.",
-        distractors: [
-          "Wenn der Kurs steigt",
-          "Immer bei Fremdwährungen",
-          "Nie – nur Verluste sind möglich"
-        ],
-        tags: ["Finanz", "Bewertung", "Fremdwährung"]
-      },
 
-      // --- Rückstellungen (15 neue Karten) ---
+      // --- Rückstellungen (8 Karten) ---
       {
         question: "Wie lautet die Definition von Rückstellungen nach HGB?",
         answer: "Rückstellungen sind Schulden für künftige Aufwendungen, die dem alten Geschäftsjahr zuzurechnen sind, deren genaue Höhe und/oder Fälligkeit am Bilanzstichtag aber noch nicht feststehen.",
@@ -450,16 +412,6 @@
         tags: ["Rückstellungen", "Steuerrecht"]
       },
       {
-        question: "Auf welcher Seite der Bilanz werden Rückstellungen ausgewiesen?",
-        answer: "Auf der Passivseite der Bilanz.",
-        distractors: [
-          "Auf der Aktivseite",
-          "Nur im Anhang",
-          "Gar nicht, sie stehen nur in der GuV"
-        ],
-        tags: ["Rückstellungen", "Bilanz"]
-      },
-      {
         question: "Wie sind Rückstellungen nach Handelsrecht grundsätzlich zu bewerten?",
         answer: "Mit dem Erfüllungsbetrag unter Berücksichtigung der Preis- und Kostenverhältnisse im Erfüllungszeitpunkt.",
         distractors: [
@@ -480,16 +432,6 @@
         tags: ["Rückstellungen", "Abzinsung", "HGB"]
       },
       {
-        question: "Werden Rückstellungen mit einer Restlaufzeit von einem Jahr oder weniger nach HGB abgezinst?",
-        answer: "Nein, Rückstellungen mit einer Restlaufzeit von einem Jahr oder weniger sind nicht abzuzinsen.",
-        distractors: [
-          "Ja, es gilt ein Zinssatz von 5,5 %",
-          "Ja, aber nur bei Steuer­rückstellungen",
-          "Ja, wenn der Betrag über 10.000 EUR liegt"
-        ],
-        tags: ["Rückstellungen", "Kurzfristig", "HGB"]
-      },
-      {
         question: "Wie erfolgt die steuerliche Bewertung von Rückstellungen grundsätzlich?",
         answer: "Zum Rückzahlungsbetrag (Stichtagsprinzip), zukünftige Preis- und Kostensteigerungen werden nicht berücksichtigt.",
         distractors: [
@@ -508,66 +450,6 @@
           "Gar nicht, steuerlich wird nie abgezinst"
         ],
         tags: ["Rückstellungen", "Abzinsung", "Steuerrecht"]
-      },
-      {
-        question: "Was ist bei der Zugangs­bewertung langfristiger Rückstellungen (Restlaufzeit > 1 Jahr) zu ermitteln?",
-        answer: "Der Barwert der Rückstellung aus dem Erfüllungsbetrag unter Anwendung der von der Deutschen Bundesbank veröffentlichten Abzinsungszinssätze.",
-        distractors: [
-          "Nur der Nennwert ohne Abzinsung",
-          "Der Durchschnitt aus Nennwert und Barwert",
-          "Ein pauschaler Prozentsatz von 50 % des Nennwerts"
-        ],
-        tags: ["Rückstellungen", "Barwert", "HGB"]
-      },
-      {
-        question: "Was stellen die Differenzen zwischen den Barwerten der Rückstellung in den Folgejahren dar?",
-        answer: "Sie stellen Zinsaufwendungen oder Zinserträge dar.",
-        distractors: [
-          "Sie sind bilanzneutral",
-          "Es sind immer nur sonstige betriebliche Aufwendungen",
-          "Es sind nur Bewertungsreserven, die nicht gebucht werden"
-        ],
-        tags: ["Rückstellungen", "Zinsen", "Folgebewertung"]
-      },
-      {
-        question: "Wie lautet die allgemeine Barwertformel, die für die Abzinsung einer Rückstellung verwendet wird?",
-        answer: "K₀ = Kₙ / (1 + p/100)ⁿ.",
-        distractors: [
-          "K₀ = Kₙ · (1 + p/100)ⁿ",
-          "K₀ = Kₙ · p/100",
-          "K₀ = Kₙ – p"
-        ],
-        tags: ["Rückstellungen", "Mathe", "Barwert"]
-      },
-      {
-        question: "Wie lautet der typische Buchungssatz für die Bildung einer kurzfristigen Rückstellung für Prozesskosten von 4.000 EUR im alten Jahr?",
-        answer: "6770 Rechts- und Beratungskosten an 3900 Sonstige Rückstellungen 4.000 EUR.",
-        distractors: [
-          "3900 Sonstige Rückstellungen an 2800 Bank 4.000 EUR",
-          "2800 Bank an 6770 Rechts- und Beratungskosten 4.000 EUR",
-          "5480 Erträge aus der Auflösung von Rückstellungen an 3900 Sonstige Rückstellungen 4.000 EUR"
-        ],
-        tags: ["Rückstellungen", "Buchung", "Kurzfristig"]
-      },
-      {
-        question: "Was passiert, wenn der geschätzte Betrag der Rückstellung im Vergleich zur tatsächlichen Zahlung zu niedrig angesetzt war?",
-        answer: "Der Differenzbetrag ist im neuen Geschäftsjahr als zusätzlicher Aufwand zu erfassen.",
-        distractors: [
-          "Der Differenzbetrag ist als Ertrag zu buchen",
-          "Die Rückstellung wird einfach beibehalten",
-          "Es passiert nichts, da die Schätzung unverändert bleibt"
-        ],
-        tags: ["Rückstellungen", "Auflösung", "Zu niedrig"]
-      },
-      {
-        question: "Was passiert, wenn der gebildete Rückstellungsbetrag höher ist als die tatsächlich anfallende Zahlung?",
-        answer: "Die verbleibende Differenz wird als Ertrag aus der Auflösung oder Herabsetzung von Rückstellungen (z.B. Konto 5480) gebucht.",
-        distractors: [
-          "Die Differenz wird als zusätzlicher Aufwand erfasst",
-          "Die Rückstellung bleibt in voller Höhe bestehen",
-          "Die Differenz wird nicht gebucht"
-        ],
-        tags: ["Rückstellungen", "Auflösung", "Zu hoch"]
       }
     ];
 
@@ -726,3 +608,4 @@
   </script>
 </body>
 </html>
+```
